@@ -1,211 +1,170 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wedding Invitation – Mrs &amp; Mr</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-:root{--gold:#c9a24b;--dark:#8a6a22;--ink:#5b4a42;--cream:#fbf4ec;--serif:'Cormorant Garamond',Georgia,serif}
-*{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
-body{font:300 14px/1.8 Poppins,sans-serif;color:var(--ink);background:#eadfd2;text-align:center;overflow-x:hidden}
-body.lock{overflow:hidden}
-h1,h2{font-family:var(--serif);font-weight:600;color:var(--dark);line-height:1.2}
-h1{font-size:clamp(2.8rem,14vw,4rem);font-style:italic}
-h2{font-size:2rem;margin-bottom:14px}
-.kecil{letter-spacing:.04em;font:italic 500 1.4rem var(--serif)}
-main{max-width:480px;margin:auto;overflow:hidden}
-section{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:150px 30px 140px;background:url(bg-atas.webp) top/100% auto no-repeat,url(bg-bawah.webp) bottom/100% auto no-repeat,var(--cream);background-blend-mode:multiply}
-section::before{content:"";position:absolute;inset:40px 4.5%;border-inline:1px solid #c9a24b66;pointer-events:none}
-.pink{background-color:#fbe4e8}.blue{background-color:#e7effa}.green{background-color:#ebf2e3}
-.card{position:relative;background:#ffffffe3;border:1px solid var(--gold);border-radius:22px;padding:28px 20px;box-shadow:0 10px 30px #8a6a2222}
-.hero{padding:100px 50px}
-.card p+p,.gap{margin-top:14px}
-.btn{display:inline-block;border:0;border-radius:30px;padding:11px 26px;margin:8px 3px 0;background:linear-gradient(#dcbb6a,#b8903a);color:#fff;font:500 .9rem Poppins,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 12px #8a6a2244}
-.arab{font:1.7rem Amiri,serif;color:var(--dark)}
-.arch{display:block;width:170px;height:230px;object-fit:cover;margin:6px auto 12px;border-radius:999px 999px 16px 16px;border:1px solid var(--gold);padding:6px}
-.ig{display:block;color:var(--dark);text-decoration:none;overflow-wrap:anywhere}
-.ig svg{width:17px;vertical-align:-3px;margin-right:6px}
-.count{display:flex;justify-content:center;gap:8px}
-.count div{flex:1;border:1px solid var(--gold);border-radius:99px;padding:14px 0;font-size:.7rem;background:#fff}
-.count b{display:block;font:600 1.8rem var(--serif);color:var(--dark)}
-.album{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none}
-.album img{flex:0 0 100%;width:100%;aspect-ratio:3/4;object-fit:cover;scroll-snap-align:center;border-radius:22px;border:1px solid var(--gold);padding:6px}
-.dots button{width:22px;height:22px;border:0;background:radial-gradient(circle,#c9a24b55 4px,transparent 5px)}
-.dots button.on{background:radial-gradient(circle,var(--gold) 5px,transparent 6px)}
-.qr{display:block;width:180px;height:180px;margin:12px auto;border:2px dashed var(--gold);border-radius:12px;padding:6px;object-fit:contain}
-input,select,textarea{width:100%;margin-top:10px;padding:11px 16px;border:1px solid #dccb9d;border-radius:18px;background:#fff;color:var(--ink);font:300 16px Poppins,sans-serif}
-#list{max-height:320px;overflow:auto;margin-top:8px}
-.wish{text-align:left;border-bottom:1px solid #c9a24b44;padding:10px 2px;overflow-wrap:anywhere;white-space:pre-line}
-.wish b{font-weight:500;color:var(--dark)}
-.end{background:url(pintu-buka.jpg) center/cover;padding:60px 30px}
-
-.cover{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;background:var(--cream);overflow:hidden;transition:opacity 1s,visibility 1s}
-.cover.done{opacity:0;visibility:hidden}
-.gate{position:relative;flex:none;width:min(145vw,74vh,760px);aspect-ratio:1600/1052;background:url(pintu-tutup.jpg) center/100% 100%;perspective:1100px;-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 94%,transparent)}
-.gate div{position:absolute;inset:0;background-size:100% 100%}
-.hole{background-image:url(pintu-buka.jpg);clip-path:polygon(32.2% 30.8%,37.5% 29.3%,43.7% 23.3%,47% 21%,50.4% 19.8%,54% 21%,57.3% 23.3%,63.5% 29.3%,68.8% 30.8%,68.8% 96.3%,32.2% 96.3%)}
-.leaf-l,.leaf-r{background-image:url(pintu-tutup.jpg);transition:transform 2.5s ease-in-out,filter 2.5s ease-in-out}
-.leaf-l{clip-path:polygon(32.2% 30.8%,37.5% 29.3%,43.7% 23.3%,47% 21%,50.5% 19.8%,50.5% 96.3%,32.2% 96.3%);transform-origin:32.2% 60%}
-.leaf-r{clip-path:polygon(50.4% 19.8%,54% 21%,57.3% 23.3%,63.5% 29.3%,68.8% 30.8%,68.8% 96.3%,50.4% 96.3%);transform-origin:68.8% 60%}
-.open .leaf-l{transform:rotateY(84deg);filter:brightness(.85)}
-.open .leaf-r{transform:rotateY(-84deg);filter:brightness(.85)}
-#openBtn{margin-top:10px}
-
-.fly{position:fixed;left:-50px;z-index:5;pointer-events:none;font-size:1.7rem;animation:terbang 14s linear infinite}
-@keyframes terbang{0%{transform:translate(0,0) scaleX(-1)}50%{transform:translate(50vw,-35px) scaleX(-1)}100%{transform:translate(calc(100vw + 90px),10px) scaleX(-1)}}
-.daun{position:fixed;top:-30px;z-index:6;pointer-events:none;opacity:.65;animation:jatuh linear infinite}
-@keyframes jatuh{to{transform:translate(50px,110vh) rotate(360deg)}}
-#music{position:fixed;right:14px;bottom:14px;z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid #fff;background:var(--gold);color:#fff;font-size:1rem}
-.fade{opacity:0;translate:0 30px;transition:opacity 1.5s ease,translate 1.5s ease}
-.fade.show{opacity:1;translate:0 0}
-@media(prefers-reduced-motion:reduce){.fly,.daun{display:none}.fade{transition:none}}
-
-/* Cover gambar penuh */
-.cover{display:block;padding:0}
-.gate{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100vw,127vh);width:max(100vw,127svh);height:max(100vh,66vw);height:max(100svh,66vw);aspect-ratio:auto;-webkit-mask-image:none;mask-image:none}
-.atas,.bawah{position:absolute;left:0;right:0;z-index:2;padding:22px 16px 30px}
-.atas{top:0;background:linear-gradient(#fbf4ecf2 55%,#fbf4ec00)}
-.bawah{bottom:0;padding-top:50px;background:linear-gradient(#fbf4ec00,#fbf4ecf2 45%)}
-.burung{position:absolute;z-index:3;bottom:22px;width:74px;filter:drop-shadow(0 4px 4px #0003)}
-.burung.kiri{left:6px}.burung.kanan{right:6px;transform:scaleX(-1)}
-.gugur{position:fixed;top:-50px;z-index:6;pointer-events:none;opacity:.85;filter:drop-shadow(0 3px 3px #0002);animation:gugur linear infinite}
-@keyframes gugur{to{transform:translate(45px,112vh) rotate(220deg)}}
-@media(prefers-reduced-motion:reduce){.gugur{display:none}}
-</style></head>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wedding Invitation – Mrs &amp; Mr</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
 <body class="lock">
 
-<div class="cover" id="cover">
-<div class="atas"><p class="kecil">Wedding Invitation</p><h1>Mrs &amp; Mr</h1></div>
-<div class="gate"><div class="hole"></div><div class="leaf-l"></div><div class="leaf-r"></div></div>
-<div class="bawah"><p>Kepada Yth.<br><b id="guest">Tamu Undangan</b></p>
-<button class="btn" id="openBtn">Buka Undangan</button></div>
-<img class="burung kiri" src="burung.png" alt=""><img class="burung kanan" src="burung.png" alt=""></div>
+  <div class="cover" id="cover">
+    <div class="atas">
+      <p class="kecil">Wedding Invitation</p>
+      <h1>Mrs &amp; Mr</h1>
+    </div>
+    <div class="gate">
+      <div class="hole"></div>
+      <div class="leaf-l"></div>
+      <div class="leaf-r"></div>
+    </div>
+    <div class="bawah">
+      <p>Kepada Yth.<br><b id="guest">Tamu Undangan</b></p>
+      <button class="btn" id="openBtn">Buka Undangan</button>
+    </div>
+    <img class="burung kiri" src="burung.png" alt="">
+    <img class="burung kanan" src="burung.png" alt="">
+  </div>
 
-<main>
-<section class="hero"><p class="kecil fade">The Wedding Of</p><h1 class="fade">Mrs<br>&amp;<br>Mr</h1><p class="kecil fade">Selasa, 29 Desember 2026</p></section>
+  <main>
+    <section class="hero">
+      <p class="kecil fade">The Wedding Of</p>
+      <h1 class="fade">Mrs<br>&amp;<br>Mr</h1>
+      <p class="kecil fade">Selasa, 29 Desember 2026</p>
+    </section>
 
-<section class="pink"><div class="card fade"><h2>With Love</h2><p class="arab" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p><p>Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang</p><p><b>Assalamu’alaikum Warahmatullahi Wabarakatuh</b></p><p class="kecil">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p><p>QS. Ar-Rum: 21</p></div></section>
+    <section class="pink">
+      <div class="card fade">
+        <h2>With Love</h2>
+        <p class="arab" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p>Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang</p>
+        <p><b>Assalamu’alaikum Warahmatullahi Wabarakatuh</b></p>
+        <p class="kecil">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
+        <p>QS. Ar-Rum: 21</p>
+      </div>
+    </section>
 
-<section class="blue"><div class="card fade"><h2>Mempelai Wanita</h2><img class="arch" src="wanita.jpg" alt="Mempelai wanita"><h2>Mrs</h2><a class="ig" data-ig="w" target="_blank" rel="noopener"></a><p>Putri dari<br><span id="ortuW"></span></p></div></section>
-<section class="green"><div class="card fade"><h2>Mempelai Pria</h2><img class="arch" src="pria.jpg" alt="Mempelai pria"><h2>Mr</h2><a class="ig" data-ig="p" target="_blank" rel="noopener"></a><p>Putra dari<br><span id="ortuP"></span></p></div></section>
+    <section class="blue">
+      <div class="card fade">
+        <h2>Mempelai Wanita</h2>
+        <img class="arch" src="wanita.jpg" alt="Mempelai wanita">
+        <h2>Mrs</h2>
+        <a class="ig" data-ig="w" target="_blank" rel="noopener"></a>
+        <p>Putri dari<br><span id="ortuW"></span></p>
+      </div>
+    </section>
 
-<section><div class="card fade"><h2>Menuju Hari Bahagia</h2><div class="count"><div><b id="d">0</b>Hari</div><div><b id="h">0</b>Jam</div><div><b id="m">0</b>Menit</div><div><b id="s">0</b>Detik</div></div></div></section>
+    <section class="green">
+      <div class="card fade">
+        <h2>Mempelai Pria</h2>
+        <img class="arch" src="pria.jpg" alt="Mempelai pria">
+        <h2>Mr</h2>
+        <a class="ig" data-ig="p" target="_blank" rel="noopener"></a>
+        <p>Putra dari<br><span id="ortuP"></span></p>
+      </div>
+    </section>
 
-<section class="pink"><div class="card fade"><h2>Album Foto Kami</h2><div class="album" id="album"><img src="foto1.jpg" alt="Foto 1"><img src="foto2.jpg" alt="Foto 2"><img src="foto3.jpg" alt="Foto 3"><img src="foto4.jpg" alt="Foto 4"></div><div class="dots" id="dots"></div></div></section>
+    <section>
+      <div class="card fade">
+        <h2>Menuju Hari Bahagia</h2>
+        <div class="count">
+          <div><b id="d">0</b>Hari</div>
+          <div><b id="h">0</b>Jam</div>
+          <div><b id="m">0</b>Menit</div>
+          <div><b id="s">0</b>Detik</div>
+        </div>
+      </div>
+    </section>
 
-<section class="blue"><div class="card fade"><h2>Akad Nikah</h2><p class="kecil">Selasa, 29 Desember 2026</p><p>10.00 WIB<br><b>Resto Bakmie Bakor</b></p><a class="btn" href="https://maps.app.goo.gl/5tk34N5CgKYARM328" target="_blank" rel="noopener">Lihat Lokasi</a></div></section>
-<section class="green"><div class="card fade"><h2>Resepsi</h2><p class="kecil">Selasa, 29 Desember 2026</p><p>10.00 WIB – selesai<br><b>Resto Bakmie Bakor</b></p><a class="btn" href="https://maps.app.goo.gl/5tk34N5CgKYARM328" target="_blank" rel="noopener">Lihat Lokasi</a> <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Mrs+%26+Mr&dates=20261229T030000Z/20261229T060000Z&location=Resto+Bakmie+Bakor">Tambah ke Kalender</a></div></section>
+    <section class="pink">
+      <div class="card fade">
+        <h2>Album Foto Kami</h2>
+        <div class="album" id="album">
+          <img src="foto1.jpg" alt="Foto 1">
+          <img src="foto2.jpg" alt="Foto 2">
+          <img src="foto3.jpg" alt="Foto 3">
+          <img src="foto4.jpg" alt="Foto 4">
+        </div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </section>
 
-<section><div class="card fade"><h2>Wedding Gift</h2><p>Terima kasih telah menambah semangat kegembiraan pernikahan kami dengan kehadiran dan hadiah indah Anda.</p><p>Ingin memberikan kado? Berikut kode QR untuk transfer</p><img class="qr" src="qr-kamu.png" alt="Kode QR transfer"><p id="rek"></p><button class="btn" id="copy" hidden>Salin Nomor</button></div></section>
+    <section class="blue">
+      <div class="card fade">
+        <h2>Akad Nikah</h2>
+        <p class="kecil">Selasa, 29 Desember 2026</p>
+        <p>10.00 WIB<br><b>Resto Bakmie Bakor</b></p>
+        <a class="btn" href="https://maps.app.goo.gl/5tk34N5CgKYARM328" target="_blank" rel="noopener">Lihat Lokasi</a>
+      </div>
+    </section>
 
-<section class="pink"><div class="card fade"><h2>RSVP</h2><form id="rsvp">
-<input name="nama" id="nama" placeholder="Nama" aria-label="Nama" required>
-<select name="hadir" aria-label="Konfirmasi Kehadiran" required><option value="">Konfirmasi Kehadiran</option><option>Hadir</option><option>Tidak Hadir</option></select>
-<select name="jumlah" aria-label="Jumlah Tamu" required><option value="">Jumlah Tamu</option><option>0</option><option>1</option><option>2</option></select>
-<textarea name="pesan" rows="3" placeholder="Pesan / doa (opsional)" aria-label="Pesan"></textarea>
-<button class="btn" id="kirim">Kirim</button></form><p id="info" role="status"></p></div></section>
+    <section class="green">
+      <div class="card fade">
+        <h2>Resepsi</h2>
+        <p class="kecil">Selasa, 29 Desember 2026</p>
+        <p>10.00 WIB – selesai<br><b>Resto Bakmie Bakor</b></p>
+        <a class="btn" href="https://maps.app.goo.gl/5tk34N5CgKYARM328" target="_blank" rel="noopener">Lihat Lokasi</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Mrs+%26+Mr&dates=20261229T030000Z/20261229T060000Z&location=Resto+Bakmie+Bakor">Tambah ke Kalender</a>
+      </div>
+    </section>
 
-<section class="blue"><div class="card fade"><h2>Ucapan Tamu</h2><p id="total"></p><div id="list"></div></div></section>
+    <section>
+      <div class="card fade">
+        <h2>Wedding Gift</h2>
+        <p>Terima kasih telah menambah semangat kegembiraan pernikahan kami dengan kehadiran dan hadiah indah Anda.</p>
+        <p>Ingin memberikan kado? Berikut kode QR untuk transfer</p>
+        <img class="qr" src="qr-kamu.png" alt="Kode QR transfer">
+        <p id="rek"></p>
+        <button class="btn" id="copy" hidden>Salin Nomor</button>
+      </div>
+    </section>
 
-<section class="end"><div class="card fade"><h2>Terima Kasih</h2><p>Merupakan suatu kebahagiaan bagi kami atas kehadiran Bapak/Ibu untuk memberikan doa restu.</p><p><b>Wassalamu’alaikum Warahmatullahi Wabarakatuh</b></p><p>Hormat kami yang mengundang</p><h1>Mrs &amp; Mr</h1></div></section>
-</main>
+    <section class="pink">
+      <div class="card fade">
+        <h2>RSVP</h2>
+        <form id="rsvp">
+          <input name="nama" id="nama" placeholder="Nama" aria-label="Nama" required>
+          <select name="hadir" aria-label="Konfirmasi Kehadiran" required>
+            <option value="">Konfirmasi Kehadiran</option>
+            <option>Hadir</option>
+            <option>Tidak Hadir</option>
+          </select>
+          <select name="jumlah" aria-label="Jumlah Tamu" required>
+            <option value="">Jumlah Tamu</option>
+            <option>0</option>
+            <option>1</option>
+            <option>2</option>
+          </select>
+          <textarea name="pesan" rows="3" placeholder="Pesan / doa (opsional)" aria-label="Pesan"></textarea>
+          <button class="btn" id="kirim">Kirim</button>
+        </form>
+        <p id="info" role="status"></p>
+      </div>
+    </section>
 
-<button id="music" hidden aria-label="Putar atau jeda musik">❚❚</button>
-<audio id="lagu" src="lagu.mp3" loop preload="auto"></audio>
+    <section class="blue">
+      <div class="card fade">
+        <h2>Ucapan Tamu</h2>
+        <p id="total"></p>
+        <div id="list"></div>
+      </div>
+    </section>
 
-<script>
-// ===== UBAH DI SINI =====
-const SHEET_URL = "";   // URL Web app Apps Script
-const ORTU_WANITA = "Bapak ........ & Ibu ........";
-const ORTU_PRIA = "Bapak ........ & Ibu ........";
-const IG_WANITA = "nama_mempelai_wanita", IG_PRIA = "nama_mempelai_pria";
-const BANK = "Nama Bank", NOMOR = "", ATAS_NAMA = "";
-// ========================
-const $ = id => document.getElementById(id);
-$("ortuW").textContent = ORTU_WANITA; $("ortuP").textContent = ORTU_PRIA;
-const to = new URLSearchParams(location.search).get("to");
-if (to) $("guest").textContent = $("nama").value = to;
-document.querySelectorAll("[data-ig]").forEach(a => {
-  const u = a.dataset.ig === "w" ? IG_WANITA : IG_PRIA;
-  a.href = "https://instagram.com/" + u;
-  a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8"/></svg>';
-  a.append("@" + u);
-});
-$("rek").textContent = NOMOR ? `${BANK} ${NOMOR} a.n. ${ATAS_NAMA}` : "Nomor rekening belum diisi";
-$("copy").hidden = !NOMOR;
-$("copy").onclick = () => navigator.clipboard.writeText(NOMOR).then(() => $("copy").textContent = "Tersalin ✓");
+    <section class="end">
+      <div class="card fade">
+        <h2>Terima Kasih</h2>
+        <p>Merupakan suatu kebahagiaan bagi kami atas kehadiran Bapak/Ibu untuk memberikan doa restu.</p>
+        <p><b>Wassalamu’alaikum Warahmatullahi Wabarakatuh</b></p>
+        <p>Hormat kami yang mengundang</p>
+        <h1>Mrs &amp; Mr</h1>
+      </div>
+    </section>
+  </main>
 
-const target = new Date("2026-12-29T10:00:00+07:00");
-function tick(){
-  const l = Math.max(0, target - Date.now());
-  $("d").textContent = Math.floor(l/864e5); $("h").textContent = Math.floor(l/36e5)%24;
-  $("m").textContent = Math.floor(l/6e4)%60; $("s").textContent = Math.floor(l/1e3)%60;
-}
-tick(); setInterval(tick,1000);
+  <button id="music" hidden aria-label="Putar atau jeda musik">❚❚</button>
+  <audio id="lagu" src="lagu.mp3" loop preload="auto"></audio>
 
-const lagu = $("lagu"), musik = $("music");
-lagu.onplay = () => musik.textContent = "❚❚";
-lagu.onpause = () => musik.textContent = "▶";
-musik.onclick = () => lagu.paused ? lagu.play() : lagu.pause();
-
-const io = new IntersectionObserver(a => a.forEach(x => x.isIntersecting && x.target.classList.add("show")), {threshold:.12});
-$("openBtn").onclick = () => {
-  $("openBtn").disabled = true;
-  lagu.play().catch(() => musik.textContent = "▶");   // harus langsung dari klik
-  $("cover").classList.add("open");
-  setTimeout(() => {
-    $("cover").classList.add("done"); document.body.classList.remove("lock"); musik.hidden = false;
-    document.querySelectorAll(".fade").forEach(e => io.observe(e));
-    hiasan();
-  }, 2700);
-};
-function hiasan(){
-  for (let k=0;k<8;k++){
-    const e = new Image(); e.src = `bunga${k%2+1}.png`; e.className = "gugur"; e.alt = "";
-    e.style.cssText = `left:${k*13}%;width:${18+k%3*6}px;animation-duration:${16+k%4*4}s;animation-delay:${k*2.1}s`;
-    document.body.append(e);
-  }
-}
-
-// Album geser otomatis
-const album = $("album"), foto = [...album.children];
-const geser = n => album.scrollTo({left: n*(album.clientWidth+12), behavior:"smooth"});
-const aktif = () => Math.round(album.scrollLeft/(album.clientWidth+12));
-const dots = foto.map((_,n) => {
-  const b = document.createElement("button"); b.setAttribute("aria-label","Foto "+(n+1)); b.onclick = () => geser(n);
-  $("dots").append(b); return b;
-});
-const tandai = () => dots.forEach((b,n) => b.classList.toggle("on", n === aktif()));
-album.onscroll = tandai; tandai();
-let sentuh = 0;
-album.addEventListener("touchstart", () => sentuh = Date.now(), {passive:true});
-setInterval(() => { if (Date.now() - sentuh > 6000) geser((aktif()+1) % foto.length); }, 3500);
-
-// Ucapan & RSVP
-let ucapan = [];
-try { ucapan = JSON.parse(localStorage.getItem("rg_ucapan")) || []; } catch(e){}
-function tampil(){
-  $("total").textContent = ucapan.length + " ucapan";
-  $("list").replaceChildren(...ucapan.map(u => {
-    const d = document.createElement("div"), n = document.createElement("b");
-    d.className = "wish"; n.textContent = u.nama + " · " + u.hadir;
-    d.append(n, "\n" + u.pesan); return d;
-  }));
-}
-tampil();
-if (SHEET_URL) fetch(SHEET_URL).then(r => r.json()).then(a => { ucapan = a; tampil(); }).catch(()=>{});
-$("rsvp").onsubmit = async e => {
-  e.preventDefault();
-  const data = {...Object.fromEntries(new FormData(e.target)), waktu: new Date().toISOString()};
-  $("kirim").disabled = true; $("info").textContent = "Mengirim…";
-  try {
-    if (SHEET_URL) await fetch(SHEET_URL, {method:"POST", mode:"no-cors", body:JSON.stringify(data)});
-    if (data.pesan.trim()) {
-      ucapan.unshift(data); tampil();
-      try { localStorage.setItem("rg_ucapan", JSON.stringify(ucapan)); } catch(e){}
-    }
-    $("info").textContent = SHEET_URL ? "Terima kasih! RSVP kamu sudah terkirim." : "SHEET_URL belum diisi, jadi RSVP belum terkirim ke mempelai.";
-    e.target.reset();
-  } catch(err){ $("info").textContent = "Gagal mengirim, periksa internet lalu coba lagi."; }
-  $("kirim").disabled = false;
-};
-</script></body></html>
+  <script src="script.js"></script>
+</body>
+</html>
